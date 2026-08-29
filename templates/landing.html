@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Rachel — Climate System &amp; Emissions Response · climate.heterodata.org{% endblock %}
+{% block content %}
+<section class="ark-wrap ark-hero">
+  <h1>Rachel — Climate System &amp; Emissions Response</h1>
+  <p class="ark-lede">The physical climate system and humanity's emissions response, measured in one place. Rachel assembles {{ meta.counts.series_published }} series — {{ "{:,}".format(meta.counts.observations_total) }} observations — across {{ meta.counts.panels_included }} study panels: temperature, greenhouse gases, oceans, ice, water, extremes, emissions, energy, the policy ledger, and the deep paleoclimate record. Every series comes from a named public statistical source, and every file is downloadable as published.</p>
+</section>
+
+{# Research Triad, server-rendered from this site's ecosystem `cdf` block
+   (adapters/jinja_triad.html.j2). Visible with no JavaScript, above the fold:
+   a visitor who wants the data and the code and nothing else is a first-class
+   user (CODE_DATA_FIRST_STANDARD.md §B1.1). #}
+{% include "_shared/adapters/jinja_triad.html.j2" %}
+
+<section class="ark-wrap ark-grid">
+  <a class="ark-card" href="/explore"><h3>Explore →</h3><p>The temperature + CO₂ flagship — monthly global surface temperature ({{ meta.by_id['R001_global_temperature_ensemble'].first_observation }}–{{ meta.by_id['R001_global_temperature_ensemble'].last_real_observation }}) against atmospheric CO₂ ({{ meta.by_id['R002_ghg_co2'].first_observation }}–{{ meta.by_id['R002_ghg_co2'].last_real_observation }}) on one frame — then {{ meta.counts.series_chartable }} of the {{ meta.counts.series_published }} series, chartable straight from their files.</p></a>
+  <a class="ark-card" href="/data"><h3>Data →</h3><p>Every series as CSV, XLSX and Parquet, with a {{ meta.counts.data_dictionary_rows }}-row data dictionary and a per-series provenance record. One bundle for everything.</p></a>
+  <a class="ark-card" href="/methodology"><h3>Methodology →</h3><p>Where each number comes from, how far it really runs, the row-count drift note, and the open Water Cycle QA flag — stated rather than smoothed over.</p></a>
+</section>
+
+<section class="ark-wrap ark-prose" id="panels">
+  <h2>The {{ meta.counts.panels_included }} study panels</h2>
+  <p>Each panel is one merged study: {{ "{:,}".format(meta.counts.observations_total) }} measured rows in total, re-measured from the parquet files at build time. Every panel has its own page listing its series, its sources and its QA state.</p>
+  <div class="ark-table-wrap" role="region" tabindex="0" aria-labelledby="cap-panels">
+  <table data-arktable class="ark-table">
+    <caption id="cap-panels">Panel directory — read from <code>WEB_MANIFEST.json</code></caption>
+    <thead><tr><th scope="col">Panel</th><th scope="col">Series</th><th scope="col">Rows</th><th scope="col">QA flag</th></tr></thead>
+    <tbody>
+      {% for p in panels %}
+      <tr>
+        <td data-label="Panel"><a href="/study/{{ p.slug }}"><strong>{{ p.panel }}</strong></a></td>
+        <td data-label="Series">{{ p.series_count }}</td>
+        <td data-label="Rows">{{ "{:,}".format(p.parquet_rows) }}</td>
+        <td data-label="QA flag">{% if p.qa_flag %}<span class="ark-note">{{ p.qa_flag }}</span>{% else %}—{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="ark-fineprint">Row counts are the re-measured parquet totals per panel (2026-08-24 measurement). Where another Rachel surface reports a different total, <a href="/methodology">the drift note</a> explains which is which.</p>
+
+  <h2>What the record says</h2>
+  <ul>
+    <li><strong>Temperature.</strong> The multi-product ensemble runs from {{ meta.by_id['R001_global_temperature_ensemble'].first_observation }} to {{ meta.by_id['R001_global_temperature_ensemble'].last_real_observation }} — GISTEMP, NOAA GlobalTemp, HadCRUT5, Berkeley Earth and more, side by side rather than averaged into one line (<code>R001</code>).</li>
+    <li><strong>CO₂.</strong> Atmospheric concentration from the NOAA Global Greenhouse Gas Reference Network and Mauna Loa, by station and global, from {{ meta.by_id['R002_ghg_co2'].first_observation }} (<code>R002</code>); seventeen further gas series — CH₄, N₂O, CFCs, HCFCs, HFCs, SF₆ — follow it.</li>
+    <li><strong>The deep record.</strong> Ice-core and proxy reconstructions extend CO₂, CH₄, N₂O and temperature back hundreds of thousands of years on their own age models (<code>R077</code>–<code>R085</code>).</li>
+    <li><strong>The response.</strong> Country emissions (EDGAR, PRIMAP-hist, CEDS, Global Carbon Project), energy transitions (Ember, EI Statistical Review), and the policy ledger — NDCs, Climate Action Tracker, Net Zero Tracker — close the loop between measurement and action.</li>
+  </ul>
+  <p class="ark-fineprint">An <a href="{{ hub_url }}">Arcanum Research</a> project · every value traces to a published source; no synthetic or estimated data. Named for <a href="/about">Rachel Carson</a>.</p>
+</section>
+{% endblock %}

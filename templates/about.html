@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}About — Rachel{% endblock %}
+{% block content %}
+<section class="ark-wrap ark-prose">
+  <h1>About Rachel</h1>
+  <p class="ark-lede">Rachel is a climate-observation dataset, published as a site so the series can be read, charted and taken away. It is named for <strong>Rachel Carson</strong> (1907–1964), whose <em>Silent Spring</em> (1962) established that environmental claims must survive being measured — and that the measurement itself is a public good.</p>
+
+  <h2>The mission</h2>
+  <p>Rachel measures the physical climate system and humanity's emissions response in one place — global temperature, greenhouse gases, oceans, ice, water, extremes, and the policy ledger — from named public statistical sources. It serves readers who want the observational record assembled, harmonized, and downloadable rather than scattered across dozens of agency portals: students, journalists, and researchers who need a defensible, source-named climate dataset with transparent construction.</p>
+
+  <h2>In scope</h2>
+  <ul>
+    <li>The {{ meta.counts.panels_included }} merged study panels — from Global Surface Temperature to Socio-Climate Vulnerability (the full panel directory is on the <a href="/#panels">landing page</a>)</li>
+    <li>The observational record: temperature, GHGs, oceans, cryosphere, water, cyclones, extremes, air quality, paleoclimate</li>
+    <li>The emissions response: country emissions, energy transitions, and the policy + pledges ledger</li>
+    <li>Published scenario data (CMIP6/SSP sample) as that publisher's projections, kept apart from observations</li>
+  </ul>
+
+  <h2>Out of scope</h2>
+  <ul>
+    <li>Forecasts, our own projections, climate modeling, and policy advocacy</li>
+    <li>The three pending studies: ozone (STUDY_03), aerosols (STUDY_04), facility-level emissions (STUDY_08) — not merged, not on the site</li>
+    <li>Citing any of the 13 permanently-unavailable loader sources (AR6, Temp12k bulk, CSIRO FTP, HadUK, RAPID …) as live coverage</li>
+    <li>Server-side data refresh — the site serves a static publish package; refresh happens in the Rachel pipeline</li>
+  </ul>
+
+  <h2>The sibling trio</h2>
+  <p>Rachel is one of three sibling data sites in this corner of the estate: <strong>population</strong> (Myrdal — population.heterodata.org) and <strong>agriculture</strong> (Mordecai) complete the trio. Each is a separate dataset with its own sources and its own build; they cross-link, they do not share numbers.</p>
+
+  <h2>How to read the counts</h2>
+  <p>{{ meta.counts.series_published }} series are published across {{ meta.counts.panels_included }} panels, and
+  {{ meta.counts.series_chartable }} of them can be charted. The difference is explained on
+  <a href="/methodology">Methodology</a>: cross-sections, document indexes and wide-by-year tables are published and downloadable, but have no time axis to draw. The differences are reported as separate numbers, because silently merging them teaches a reader the wrong thing.</p>
+
+  <p class="ark-fineprint">An <a href="{{ hub_url }}">Arcanum Research</a> project, built on the Anu
+  Framework. Architect: <a href="{{ author_url }}">nickanderson.us</a>. Educational and research
+  dataset; cite per <a href="/downloads/CITATION.cff">CITATION.cff</a>; terms in
+  <a href="/downloads/TERMS.md">TERMS.md</a>.</p>
+</section>
+{% endblock %}

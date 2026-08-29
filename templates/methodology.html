@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Methodology — Rachel{% endblock %}
+{% block content %}
+<section class="ark-wrap ark-prose">
+  <h1>Methodology</h1>
+  <p class="ark-lede">Where each number comes from, how far it really runs, and what is not here. Every claim on this page can be checked against a file named on it.</p>
+
+  <h2>What Rachel is</h2>
+  <p>Rachel measures the physical climate system and humanity's emissions response in one place — global temperature, greenhouse gases, oceans, ice, water, extremes, and the policy ledger — from named public statistical sources. It is an aggregation-and-harmonization pipeline (AnuData v3.0, {{ meta.sources | length }} distinct source strings), not a modeling or advocacy product: the Projections panel presents published SSP scenario data only, and no series on this site is extended, smoothed or forecast by us.</p>
+
+  <h2>Pipeline, in one paragraph</h2>
+  <p>Each of the {{ meta.counts.panels_included }} study panels is a merged study table built by the Rachel AnuData pipeline from named original authorities ({{ meta.sources | length }} distinct sources at this build, generated {{ meta.generated_at }}): loaders fetch from public source portals and APIs, the study merge harmonizes them into one panel parquet, and the web package step (<code>build_web_package.py</code>) chops each panel into per-series CSV/Parquet/XLSX slices, re-measures every row count from the parquet metadata, and writes the manifest this site renders from. The build asserted two validators at package time: <em>{{ meta.validators.row_partition }}</em> and <em>{{ meta.validators.units }}</em> Per-series provenance — publisher, retrieval channel, build step — ships in <a href="/downloads/PROVENANCE.csv">PROVENANCE.csv</a>.</p>
+
+  <h2>Panels and their state</h2>
+  <div class="ark-table-wrap" role="region" tabindex="0" aria-labelledby="cap-panels">
+  <table data-arktable class="ark-table">
+    <caption id="cap-panels">Panel directory with QA state</caption>
+    <thead><tr><th scope="col">Panel</th><th scope="col">Series</th><th scope="col">Rows</th><th scope="col">QA flag</th></tr></thead>
+    <tbody>
+      {% for p in panels %}
+      <tr>
+        <td data-label="Panel"><a href="/study/{{ p.slug }}">{{ p.panel }}</a></td>
+        <td data-label="Series">{{ p.series_count }}</td>
+        <td data-label="Rows">{{ "{:,}".format(p.parquet_rows) }}</td>
+        <td data-label="QA flag">{% if p.qa_flag %}<span class="ark-note">{{ p.qa_flag }}</span>{% else %}—{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <h2>The open QA flag</h2>
+  {% set flagged = panels | selectattr('qa_flag') | list %}
+  <p><strong>The Water Cycle panel carries an open QA flag on every one of its series.</strong>
+  {% for p in flagged %}<code>{{ p.panel }}</code>: {{ p.qa_flag }} — no Anu validator chain was re-run at package time, and the flag travels with the panel wherever its series appear (its <a href="/study/{{ p.slug }}">study page</a> says so at the top).{% endfor %}
+  The other {{ meta.counts.panels_included - (flagged | length) }} panels carry no open flag.</p>
+
+  <h2>The row-count drift note</h2>
+  <p>Older Rachel surfaces disagreed about the total row count. The package's own drift note, carried verbatim:</p>
+  <blockquote class="ark-note"><strong>{{ meta.drift_note }}</strong></blockquote>
+  <p>The site reports {{ "{:,}".format(meta.counts.observations_total) }} — the re-measured parquet total, which equals the sum of per-series <code>rows_data</code> exactly. Any other figure you may see on an older Rachel surface is one of the drifted numbers named above, not a fourth count.</p>
+
+  <h2>How liveness is reported</h2>
+  <p>Every “through” date on this site is the <strong>last real observation in the file</strong>. It is never a declared end year, and it is never a projection.</p>
+  <ul>
+    <li>The calendar coverage endpoints span {{ meta.coverage.calendar_first_observation }} to {{ meta.coverage.calendar_last_real_observation }} — date/year-axis series only. Scenario (ssp*) projection series are excluded from those endpoints and reported per-series, as are paleo series (age model, to 5320 ka BP) and day-of-year hydrographs.</li>
+    <li>Paleoclimate series carry their own age model: the axis is <code>age_ka_BP</code>, and the chart labels it as age, never as a calendar year.</li>
+    <li>Event records (floods, storms) are keyed on their own date columns and labelled as event dates.</li>
+  </ul>
+
+  <h2>What is missing, stated plainly</h2>
+  <ul>
+    <li><strong>{{ meta.counts.series_published - meta.counts.series_chartable }} series are not chartable.</strong> Cross-sections (one vintage, no time axis), document indexes (NDC Registry, litigation, CAT tracker entries) and wide-by-year tables have no single measure axis. They are still published, downloadable and listed on their study pages — the explorer says why it will not draw them rather than rendering a misleading line.</li>
+    <li><strong>{{ excluded_panels | length }} study buckets are excluded from this package, with the evidence carried in the manifest.</strong>
+      {% for p in excluded_panels %}<strong>{{ p.panel }}</strong> ({{ p.bucket }}){% if not loop.last %}, {% endif %}{% endfor %}
+      — nothing from them appears on this site, and no proxy stands in for them. The SITE_SPEC keeps them out of scope until they are merged.</li>
+    <li><strong>13 loader sources are permanently unavailable</strong> (AR6, Temp12k bulk, CSIRO FTP, HadUK, RAPID, …) and are never cited as live coverage; where a panel includes a stub from a dead source it is named as such in PROVENANCE.csv.</li>
+    <li><strong>Server-side refresh does not exist by design.</strong> The site serves a static publish package; refresh happens in the Rachel pipeline, not in the container.</li>
+  </ul>
+
+  <h2>Units</h2>
+  <p>Units are the manifest's own strings, displayed verbatim: <code>degC_anomaly</code>, <code>ppm</code>, <code>ppb</code>, <code>mm</code>, and so on. Where a series' units differ per measure ({{ meta.series | selectattr('units_basis', 'equalto', 'per_measure (see units_by_measure)') | list | length }} series), each measure's own unit is shown beside it and no blended unit string is ever invented.</p>
+
+  <p class="ark-fineprint">Per-series provenance: <a href="/downloads/PROVENANCE.csv">PROVENANCE.csv</a>.
+  Per-series dictionary: <a href="/downloads/data_dictionary.csv">data_dictionary.csv</a>.</p>
+</section>
+{% endblock %}
