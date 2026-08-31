@@ -25,7 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from utils import auth  # noqa: F401  (ensures Robin env available for downstream)
+from utils import auth  # noqa: F401  (loads credential env vars when authenticated sources run)
 from utils.download import http_get_bytes, md5_of_file
 from utils.provenance import stamp_extraction
 from utils.sources import SOURCES

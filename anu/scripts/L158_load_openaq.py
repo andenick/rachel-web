@@ -8,7 +8,7 @@
 L158 — Load OpenAQ v3 location metadata for global PM2.5 monitoring coverage.
 
 Source: OpenAQ v3 API (https://api.openaq.org/v3/)
-Auth:  X-API-Key header (read from Robin env via utils.auth.openaq_headers)
+Auth:  X-API-Key header (read from environment variables via utils.auth.openaq_headers)
 
 Strategy (v3 measurements endpoint 404; locations+countries are live):
   1. Fetch country list -> data/raw/openaq/countries.json

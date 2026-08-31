@@ -8,7 +8,7 @@
 L159 — Load NASA FIRMS global active fire detections (MODIS + VIIRS).
 
 Source: NASA FIRMS API (https://firms.modaps.eosdis.nasa.gov/api/)
-Auth:  MAP_KEY embedded in URL path (read from Robin env via utils.auth.firms_map_key)
+Auth:  MAP_KEY embedded in URL path (read from environment variables via utils.auth.firms_map_key)
 
 Strategy:
   1. Download MODIS global fire detections for a full month (6 x 5-day windows)
