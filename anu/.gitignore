@@ -1,0 +1,4 @@
+# pipeline output - never commit data
+data/
+output/
+.env

@@ -1,0 +1,14 @@
+# Rachel anu/ replication package dependencies (Python 3.10+)
+pandas>=2.1
+pyarrow>=14.0
+requests>=2.31
+numpy>=1.24
+tqdm>=4.66
+pydantic>=2.5        # validators
+pint>=0.23           # utils/units.py
+pycountry>=23.12     # country lookups
+python-dotenv>=1.0   # optional .env credential loading
+# Optional (specific sources):
+# playwright>=1.40    # browser-only downloads (see scripts/README.md)
+# xarray>=2024.1 + netcdf4  # NetCDF sources
+# cdsapi>=0.7         # Copernicus ERA5-Land
