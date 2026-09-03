@@ -1,6 +1,6 @@
-# Rachel-web — source for rachel.heterodata.org (climate.heterodata.org)
+# Rachel-web — source for climate.heterodata.org (climate.heterodata.org)
 
-Source for **[rachel.heterodata.org (climate.heterodata.org)](https://rachel.heterodata.org)** — the climate site: long-run temperature and CO2 panels with a north-star explorer. FastAPI app + Dockerfile + compose; the generated data
+Source for **[climate.heterodata.org (climate.heterodata.org)](https://climate.heterodata.org)** — the climate site: long-run temperature and CO2 panels with a north-star explorer. FastAPI app + Dockerfile + compose; the generated data
 package mounts read-only (never ETL on the host). Health endpoint is **count-bearing** — a bare
 200 proves nothing; `/healthz` reports mount state + series counts and 503s when the package is
 missing.
