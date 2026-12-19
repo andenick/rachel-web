@@ -202,7 +202,7 @@ PANEL_META = {
         "description": "Extreme events: floods (DFO), tornadoes (SPC), fires (FIRMS)",
     },
     "STUDY_12_projections_panel": {
-        "name": "Projections (STUDY 12)",
+        "name": "Climate Projections",
         "time_col": "year",
         "cadence": "mixed",
         "value_cols": ["value"],

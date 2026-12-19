@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """build_bundles.py — build Rachel's data + code download bundles.
 
-Forked from deploy/myrdal/tools/build_bundles.py. Where Myrdal delegated the
+Forked from the scaffold site's tools/build_bundles.py. Where it delegated the
 zipping to the kit's tools/make_bundles.py, Rachel (per its build plan) zips
 with Python's stdlib zipfile directly — same discipline, same outputs:
 

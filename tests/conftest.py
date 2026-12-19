@@ -13,7 +13,7 @@ Resolution order:
 
 If neither exists the package-dependent tests FAIL LOUDLY with a clear message —
 they do not skip. A data site whose data-facing tests silently vanish is the
-erwin ERW-2 failure mode wearing a different hat.
+A sibling site's ERW-2 failure mode wearing a different hat.
 """
 from __future__ import annotations
 
@@ -24,7 +24,6 @@ from pathlib import Path
 import pytest
 
 SITE = Path(__file__).resolve().parent.parent          # deploy/rachel/
-# SITE.parents: [0]=deploy [1]=Technical [2]=Carson [3]=Council [4]=workspace
 _LOCAL_PKG = SITE / "data" / "Rachel_Web_v1.0.0"
 
 if not os.environ.get("RACHEL_DATA_DIR") and _LOCAL_PKG.is_dir():

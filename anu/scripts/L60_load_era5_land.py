@@ -21,9 +21,8 @@ import os
 import sys
 from pathlib import Path
 
-# Ensure CDS API finds the .cdsapirc at the Windows user profile location
-if os.path.exists(r"<local-path>") and "CDSAPI_RC" not in os.environ:
-    os.environ["CDSAPI_RC"] = r"<local-path>"
+# The CDS client reads its credentials file from CDSAPI_RC (or the default
+# ~/.cdsapirc). To point it elsewhere, set CDSAPI_RC in the environment.
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 

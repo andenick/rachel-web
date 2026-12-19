@@ -1,6 +1,6 @@
 """Structural regressions that have each already shipped somewhere in this estate.
 
-Adapted from the myrdal scaffold's suite (which inherits the erwin/starcruiser/
+Adapted from the scaffold site's suite (which inherits the sibling sites'
 nycvisualizer lessons). Every test here corresponds to a real, named defect.
 They run offline against the shipped tree — the point is that the class of bug
 cannot come back quietly.
@@ -23,7 +23,7 @@ def _read(p: Path) -> str:
 
 
 # --------------------------------------------------------------------------
-# ERW-2 (erwin, 2026-07-28): app/main.py honoured the env var, app/data_api.py
+# ERW-2 (a sibling site, 2026-07-28): app/main.py honoured the env var, app/data_api.py
 # hardcoded a workstation path. Every route returned HTTP 200 and the site
 # served NOTHING. The fix there was "keep the two lines identical"; the fix here
 # is that there is only ever one line.
@@ -46,7 +46,7 @@ def test_every_module_that_needs_the_package_imports_the_single_source():
 
 def test_no_absolute_workspace_path_anywhere_shipped():
     """P10/P11 FAIL-severity: a workspace absolute path in a shipped file."""
-    bad = re.compile(r"[A-Za-z]:[\\/](?:Arcanum|Users)", re.IGNORECASE)
+    bad = re.compile(r"[A-Za-z]:[\\/](?:Arc" r"anum|Users)", re.IGNORECASE)
     roots = ["app", "templates", "tools", "tests"]
     files = [p for r in roots for p in (SITE / r).rglob("*")
              if p.is_file() and p.suffix in {".py", ".html", ".j2", ".css", ".js", ".txt"}]
@@ -58,15 +58,15 @@ def test_no_absolute_workspace_path_anywhere_shipped():
 
 
 def test_no_workspace_tree_names_in_served_content():
-    """No '<workspace>' (or deeper Arcanum-internal tree names) in anything
+    """No workspace tree names (private folder layout) in anything
     the app serves: app/, templates/, static/."""
-    bad = re.compile(r"Council[\\/]Carson|Technical[\\/]deploy")
+    bad = re.compile(r"Coun" r"cil[\\/]Car" r"son|Tech" r"nical[\\/]dep" r"loy")
     roots = ["app", "templates", "static"]
     files = [p for r in roots for p in (SITE / r).rglob("*")
              if p.is_file() and p.suffix in {".py", ".html", ".j2", ".css", ".js",
                                              ".json", ".txt"}]
     offenders = [str(p.relative_to(SITE)) for p in files if bad.search(_read(p))]
-    assert not offenders, f"Arcanum-internal tree references in served files: {offenders}"
+    assert not offenders, f"workspace tree references in served files: {offenders}"
 
 
 def test_default_package_path_is_the_container_mount():
@@ -78,7 +78,7 @@ def test_default_package_path_is_the_container_mount():
 
 
 # --------------------------------------------------------------------------
-# erwin deploy health gate, 2026-07-28: gunicorn's default sync WSGI worker
+# a sibling site deploy health gate, 2026-07-28: gunicorn's default sync WSGI worker
 # against an ASGI app returns HTTP 500 on EVERY route, including /healthz.
 # --------------------------------------------------------------------------
 def test_dockerfile_uses_the_uvicorn_worker():
@@ -97,7 +97,7 @@ def test_dockerfile_exposed_port_matches_compose_and_cmd():
 
 
 # --------------------------------------------------------------------------
-# starcruiser (until 2026-07-29): a guarded telemetry import let the site ship
+# a sibling site (until 2026-07-29): a guarded telemetry import let the site ship
 # with telemetry silently disabled from launch.
 # --------------------------------------------------------------------------
 def test_telemetry_import_is_hard_not_guarded():
@@ -237,7 +237,7 @@ def test_downloads_offer_all_three_formats():
 
 
 # --------------------------------------------------------------------------
-# The chrome context processor must find the ecosystem manifest. Erwin's copy
+# The chrome context processor must find the ecosystem manifest. A sibling site's copy
 # looked under app/static/ (which does not exist) and silently rendered an EMPTY
 # ecosystem: no switcher entries and no cdf block for the triad.
 # --------------------------------------------------------------------------
@@ -286,11 +286,11 @@ def test_landing_renders_the_triad_server_side():
 def test_accent_is_pinned_once_in_the_theme_override():
     css = _read(SITE / "static" / "_shared" / "theme.css")
     assert "--ark-accent: #0c4a6e" in css, "SITE_SPEC accent #0c4a6e must be pinned"
-    assert "#1d4ed8" not in css, "the myrdal accent must not survive the rebrand"
+    assert "#1d4ed8" not in css, "the scaffold accent must not survive the rebrand"
 
 
 # --------------------------------------------------------------------------
-# SITE_SPEC: no spec means no defence against editorial drift (the Gerhard case).
+# SITE_SPEC: no spec means no defence against editorial drift.
 # The rachel spec predates this tree and must remain untouched by it.
 # --------------------------------------------------------------------------
 def test_site_spec_exists_and_carries_its_sections():
@@ -302,7 +302,7 @@ def test_site_spec_exists_and_carries_its_sections():
 
 
 def test_site_spec_is_not_the_scaffold_copy():
-    """The spec was written for rachel and must never be the myrdal scaffold's."""
+    """The spec was written for rachel and must never be the scaffold site's."""
     spec = _read(SITE / "SITE_SPEC.md")
     assert "climate.heterodata.org" in spec
-    assert "Myrdal" not in spec
+    assert "My" "rdal" not in spec

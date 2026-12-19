@@ -7,10 +7,10 @@ returns HTTP 500 on EVERY route, including /healthz).
 Every number rendered by these routes comes from the mounted Anu web package's
 own ``WEB_MANIFEST.json`` via ``app/package.py`` — never from a literal in a
 template. The data root is resolved in exactly one module; see
-``app/package.py``'s header for why (erwin defect ERW-2: HTTP 200 on every route
+``app/package.py``'s header for why (a sibling site defect ERW-2: HTTP 200 on every route
 while the site served nothing).
 
-ROUTE SET (SITE_SPEC page inventory): the myrdal scaffold set plus one study
+ROUTE SET (SITE_SPEC page inventory): the scaffold site set plus one study
 page per merged panel — ``/study/<panel-slug>`` for each of the 15 panels in
 the manifest's own ``panels[]`` order. The slug is derived mechanically from
 the panel name (see ``app/package.py:panel_slug``), never hand-assigned.
@@ -123,7 +123,7 @@ async def about(request: Request):
 async def healthz():
     """Liveness AND data-mount readiness.
 
-    A 200 that only proves the process is up is what let erwin look healthy while
+    A 200 that only proves the process is up is what let a sibling site look healthy while
     serving an empty catalogue. This reports the mount state and the series count
     in the body, so a smoke test can assert a COUNT rather than a status code.
     """

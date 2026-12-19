@@ -5,7 +5,7 @@ hub_url, author_url, nav, ecosystem, cdf, dpr_url) into every Jinja2
 TemplateResponse, so the vendored header / action-footer partials and the
 server-rendered Research Triad render with no per-route wiring.
 
-NOTE — erwin's copy of this file resolved the ecosystem manifest as
+NOTE — a sibling site's copy of this file resolved the ecosystem manifest as
 ``Path(__file__).parent / "static" / "_shared" / "ecosystem.json"``, i.e. under
 ``app/static/``, which does not exist (the static tree is a sibling of ``app/``).
 Its loader therefore always fell into the except branch and every page rendered
@@ -27,7 +27,7 @@ SITE_TITLE = "Rachel"
 
 # Descriptive canonical host (SITE_SPEC: climate.heterodata.org). The site KEEPS
 # its codename branding ("Rachel") — only the URL is descriptive. The estate
-# pattern (ESTATE_PAIRING_HYPERPLAN, myrdal) is a codename host 301 at the edge;
+# pattern (ESTATE_PAIRING_HYPERPLAN) is a codename host 301 at the edge;
 # rachel is NOT YET ROUTED (see docker-compose.yml header), so this constant is
 # the address the site will declare as canonical once the tunnel rule exists.
 # It matches the package's own ``domain`` field.

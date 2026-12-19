@@ -1,0 +1,271 @@
+# Recorded exemptions (Portable Paths Standard). Each entry is one file, one class.
+# Every match left after the rewrites is a public name: the owner's name and personal-site link
+# (author-identity policy), the ecosystem brand, this site's own public hostname, public sibling
+# sites, the shared site kit's own file names, or the cited naturalist the site is named for.
+
+[[allow]]
+path = "CITATION.cff"
+class = "private-name"
+reason = "Owner's name in the author list; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "GATE_RECORD.md"
+class = "private-name"
+reason = "Public hostname of this site, ecosystem brand and public sibling anchors named in the gate record; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "LICENSE"
+class = "private-name"
+reason = "Owner's name in the copyright line; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "SITE_SPEC.md"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/README.md"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "anu/series_registry.json"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "app/chrome.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "app/main.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "docker-compose.yml"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/README.md"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/VENDORED_FROM.txt"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/arc?num-chrome.js"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/arc?num.css"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-chart.js"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-code.js"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-downloads.js"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-gallery.js"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-plotly.js"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-table.js"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-track.js"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark-triad.js"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ark_plotly_template.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/ecosystem.json"
+class = "private-name"
+reason = "Public sibling-site entries (names, hostnames, bundle routes), ecosystem brand, public scholar and author names in taglines, public dataset names, and the owner's personal-site link in the shared ecosystem manifest; private uses (notes, alias lists) were rewritten or removed."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/favicon.svg"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "static/_shared/theme.css"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/_shared/action-footer.html"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/_shared/adapters/jinja_triad.html.j2"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/_shared/header.html"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/about.html"
+class = "private-name"
+reason = "Public hostname, ecosystem brand, the owner's site link, a public sibling site named in page text, and the cited naturalist the site is named for (a public subject); private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/base.html"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/code.html"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "templates/landing.html"
+class = "private-name"
+reason = "Ecosystem brand, public hostname and the cited naturalist the site is named for (a public subject); private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "tests/test_structure.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "tools/build_bundles.py"
+class = "private-name"
+reason = "Owner's name in the copyright line; allowed by the author-identity policy."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "tools/build_web_package.py"
+class = "private-name"
+reason = "Public hostname, ecosystem brand and the cited naturalist the site is named for (a public subject) in generated package text; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "tools/smoke_counts.py"
+class = "private-name"
+reason = "Public ecosystem brand, this site's own public hostname, shared site-kit file names and the owner's name and personal-site link (author-identity policy). Every flagged line in this file has one of these public reasons; private uses were rewritten."
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "vendor/carson-telemetry/*"
+class = "private-name"
+pattern = '(?:[m]ethodex|[M]ethodex|[g]erhard|Anders[o]n)'
+reason = "Vendored telemetry package: public sibling-site names used as example service names, and the owner's name as package author (author-identity policy)."
+owner = "repository-maintainer"
+review_by = 2027-06-30

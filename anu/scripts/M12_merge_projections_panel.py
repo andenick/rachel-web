@@ -5,7 +5,7 @@
 # Paths are self-relative: scripts write under anu/data/.
 # ---------------------------------------------------------------------------
 """
-M12 — Merge Study 12 Climate Projections Panel.
+M12 — Merge Climate Projections Panel.
 NEX-GDDP downscaled CMIP6 sample + WB CCKP country profiles.
 Output: data/merged/STUDY_12_projections_panel.parquet
 """

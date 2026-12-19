@@ -751,7 +751,7 @@ SOURCES: Dict[str, Source] = {
         studies=["STUDY_11_EXTREMES_DISASTERS"],
     ),
 
-    # ====== Study 12 Projections ======
+    # ====== Climate Projections ======
     # (NEX-GDDP-CMIP6 added in Sprint 2F; uses AWS S3 anonymous)
 
     # ====== Study 13 Policy ======
@@ -872,7 +872,7 @@ SOURCES: Dict[str, Source] = {
         studies=["STUDY_04_ATMOSPHERE_AEROSOL"],
     ),
 
-    # ====== Study 12 Projections (Sprint 3) ======
+    # ====== Climate Projections (Sprint 3) ======
     "IIASA_SSP_DB": Source(
         wishlist_id="D100",
         name="IIASA SSP Database — Shared Socioeconomic Pathways",

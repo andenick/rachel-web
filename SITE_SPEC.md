@@ -48,7 +48,7 @@ for why other surfaces say 514,270 / 516,459 / "600K+").
   (STUDY_08) — not merged; not on the site.
 - Forecasts, our own projections, climate modeling, and policy advocacy. The Projections panel
   presents published SSP scenario data only.
-- Server-side data refresh: the site serves a static publish package (myrdal pattern); refresh
+- Server-side data refresh: the site serves a static publish package (scaffold-site pattern); refresh
   happens in the Rachel pipeline, not in the container.
 - Citation of any of the 13 permanently-unavailable loader sources (AR6, Temp12k bulk, CSIRO FTP,
   HadUK, RAPID …) as live coverage; where a panel includes a stub from a dead source it is named
@@ -106,6 +106,6 @@ authorities live in the package PROVENANCE.csv, which the data dictionary names 
       missing data mount; verification anywhere uses counts, never bare HTTP 200.
 - [ ] Site footer carries the canonical disclaimer (kit); no browser-permission requests;
       `Permissions-Policy` deny header shipped.
-- [ ] No workspace paths or Arcanum-internal references appear anywhere in served content
+- [ ] No workspace paths or internal references appear anywhere in served content
       (P10/P11).
 - [ ] D1–D13 build gate PASS with 0 FAIL before deploy (D13 via check_cdf.py).

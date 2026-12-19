@@ -7,8 +7,8 @@
 /* ---------------------------------------------------------------------------
    Three layout utilities the kit does not yet ship. Every value derives from
    an --ark-* token (D10: no hardcoded light-mode colours; both themes follow the
-   toggle automatically because the tokens do). Flagged to Carson as a kit gap:
-   inherited verbatim from the myrdal scaffold's theme.css (kit debt note there).
+   toggle automatically because the tokens do). Flagged as a kit gap:
+   inherited verbatim from the scaffold site's theme.css (kit debt note there).
    When the kit gains these classes, delete this block rather than diverge.
    --------------------------------------------------------------------------- */
 .ark-fineprint {

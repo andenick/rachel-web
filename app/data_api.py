@@ -12,10 +12,10 @@ for values. A series that is not chartable returns an explicit, labelled "no
 chart" payload — never an empty chart that looks like a flat line.
 
 The data root is resolved in ``app/package.py`` and NOWHERE ELSE (see that
-module's header: erwin defect ERW-2 shipped a site that returned 200 on every
+module's header: a sibling site defect ERW-2 shipped a site that returned 200 on every
 route while serving nothing, because two modules disagreed about the path).
 
-RACHEL-SPECIFIC MECHANICS (vs the myrdal scaffold this was adapted from)
+RACHEL-SPECIFIC MECHANICS (vs the scaffold site this was adapted from)
 ------------------------------------------------------------------------
 * X AXIS. Rachel's chartable series do not share one time column: monthly and
   daily series key on ``date``, annual series on ``year``, cyclone-season

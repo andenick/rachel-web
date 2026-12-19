@@ -4,7 +4,7 @@
 
 WHAT THIS DOES
 --------------
-Forked from deploy/myrdal/tools/build_web_package.py (the estate reference)
+Forked from the scaffold site's tools/build_web_package.py (the estate reference)
 and adapted for Rachel's AnuData v3.0 STUDY-BASED registry: Rachel has no
 per-series series_registry.json, so a "series" is derived here from the 15
 merged study panels under data/merged
@@ -24,7 +24,7 @@ merged study panels under data/merged
     an explicit units_basis (column_suffix / source_convention / not_stated).
     A "mixed_" unit string is never written — the build FAILS if one appears.
   * The Water Cycle panel ships with qa_flag on every one of its series.
-  * WEB_MANIFEST.json mirrors the Myrdal manifest shape (counts, by-panel
+  * WEB_MANIFEST.json mirrors the scaffold site's manifest shape (counts, by-panel
     buckets, per-series entries, two-way file assertion) plus drift_note
     recording every historical total claim vs this build's measurement.
 
@@ -1171,7 +1171,7 @@ def build(merged_dir: Path, pkg: Path, write_files: bool) -> int:
     for e in entries:
         fo, lo = e["first_observation"], e["last_real_observation"]
         # Scenario (ssp*) series are PUBLISHED PROJECTIONS, not observations —
-        # myrdal convention: excluded from liveness, reported per-series.
+        # a sibling site convention: excluded from liveness, reported per-series.
         is_scenario = "_ssp" in e["series_id"]
         if fo and "ka_BP" not in fo and "day " not in fo and not is_scenario:
             cal_first.append(fo)

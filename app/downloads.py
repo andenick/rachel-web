@@ -7,7 +7,7 @@ this module only ever streams a file that already exists — nothing is derived 
 the serving box (``the estate resource policy``).
 
 The Rachel package carries no ``series_registry.json`` (the web manifest is the
-registry surface), so unlike the myrdal scaffold there is no /metadata/ JSON
+registry surface), so unlike the scaffold site there is no /metadata/ JSON
 route at all: nothing under /downloads or /metadata serves JSON.
 
 Per-series paths come from the manifest's OWN ``csv_relpath`` /
